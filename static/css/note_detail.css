@@ -1,0 +1,113 @@
+/* note_detail.css - normal CSS (no frameworks) */
+
+:root{
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #0f172a;
+    --primary: #2563eb;
+    --danger: #ef4444;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+
+* { box-sizing: border-box; }
+html,body { height: 100%; margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--bg); color: var(--accent); }
+
+.page-wrapper {
+    max-width: 900px;
+    margin: 36px auto;
+    padding: 18px;
+}
+
+/* top bar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.topbar .back {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background .15s;
+}
+.topbar .back:hover {
+    background: rgba(37,99,235,0.06);
+}
+
+/* action buttons */
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-left: 8px;
+    border: 1px solid transparent;
+}
+.btn.secondary {
+    color: var(--primary);
+    background: rgba(37,99,235,0.06);
+    border-color: rgba(37,99,235,0.12);
+}
+.btn.danger {
+    color: var(--danger);
+    background: rgba(239,68,68,0.06);
+    border-color: rgba(239,68,68,0.12);
+}
+
+/* main card */
+.note-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* title */
+.note-title {
+    margin: 0;
+    font-size: 1.6rem;
+    letter-spacing: -0.2px;
+    line-height: 1.08;
+    color: var(--accent);
+}
+
+/* meta */
+.note-meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* body */
+.note-body {
+    font-size: 1rem;
+    color: #24303f;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* footer */
+.page-footer {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* responsive */
+@media (max-width: 640px) {
+    .page-wrapper { padding: 12px; margin: 18px auto; }
+    .note-card { padding: 18px; }
+    .note-title { font-size: 1.25rem; }
+    .topbar .back { padding: 6px 8px; }
+}

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ note.title }} — Note</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="{% static 'css/note_detail.css' %}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="topbar">
+            <a href="{% url 'home' %}" class="back">← Back</a>
+            <div class="actions">
+                <a href="{% url 'edit' note.id %}" class="btn secondary">Edit</a>
+                <a href="{% url 'delete' note.id %}" class="btn danger">Delete</a>
+            </div>
+        </header>
+
+        <main class="note-card">
+            <h1 class="note-title">{{ note.title }}</h1>
+            <time class="note-meta">Created: {{ note.created_at|date:"F j, Y, g:i a" }}</time>
+
+            <section class="note-body">
+                {# preserve line breaks in the body #}
+                <p>{{ note.body|linebreaksbr }}</p>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            <small>Notes App • {{ note.created_at|date:"Y" }}</small>
+        </footer>
+    </div>
+</body>
+</html>

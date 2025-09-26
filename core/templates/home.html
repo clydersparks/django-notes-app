@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Notes</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+   <main>
+    <!-- Sidebar profile -->
+    <div class="profile">
+        <div class="profile-image">
+            <img src="{% static 'img/camera.png' %}" alt="Profile">
+        </div>
+        {% if user.is_authenticated %}
+            <div class="names">{{user.username}}</div>
+        {% else %}
+            <div class="names">Ronald Daniels</div>
+        {% endif %}
+        <div class="role">Account Owner</div>
+    </div>
+
+    <!-- Notes section -->
+    <div class="notes">
+        <div class="header">
+            <h1>{{user.username}}'s Notes</h1>
+            <div class="header-actions">
+                <a href="{% url 'add_note' %}" class="add-btn">Add Note</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'logout'%}" class="logout-btn">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="logout-btn">Login</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="notes-container">
+            {% for note in notes %}
+                <a href="{% url 'notes_detail' note.id %}">
+                    <div class="notes-objects">
+                        <h2>{{ note.title }}</h2>
+                        <p>{{ note.body|truncatechars:50 }}</p>
+                    </div>
+                </a>
+            {% empty %}
+                <h1>No notes yet.</h1>
+            {% endfor %}
+        </div>
+    </div>
+   </main>
+</body>
+</html>
